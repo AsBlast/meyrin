@@ -1,0 +1,62 @@
+[
+  {
+    "id": "concours",
+    "title": "Concours 2027",
+    "summary": "Calendrier, inscriptions et règlements.",
+    "path": "/concours/"
+  },
+  {
+    "id": "resultats",
+    "title": "Résultats",
+    "summary": "Classements et podiums.",
+    "path": "/resultats/"
+  },
+  {
+    "id": "club",
+    "title": "Le club",
+    "summary": "Histoire, comité et activités.",
+    "path": "/le-club/"
+  },
+  {
+    "id": "competition",
+    "title": "Compétitions",
+    "summary": "Équipes et championnats.",
+    "path": "/competitions/"
+  },
+  {
+    "id": "jeunes",
+    "title": "Jeunesse",
+    "summary": "Formation et entraînements.",
+    "path": "/jeunesse/"
+  },
+  {
+    "id": "buvette",
+    "title": "Buvette MPL",
+    "summary": "Menus et restauration.",
+    "path": "/buvette/"
+  },
+  {
+    "id": "sponsors",
+    "title": "Partenaires",
+    "summary": "Sponsoring et soutien au club.",
+    "path": "/partenaires/"
+  },
+  {
+    "id": "adhesion",
+    "title": "Adhésion",
+    "summary": "Informations pour rejoindre le club.",
+    "path": "/adhesion/"
+  },
+  {
+    "id": "membres",
+    "title": "Espace membres",
+    "summary": "Documents et informations internes.",
+    "path": "/espace-membres/"
+  },
+  {
+    "id": "acgp",
+    "title": "ACGP – Pétanque genevoise",
+    "summary": "Calendrier officiel, règlements, licences, interclubs et actualités cantonales.",
+    "path": "/acgp/"
+  }
+]

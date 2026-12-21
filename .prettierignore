@@ -1,0 +1,6 @@
+build
+.react-router
+playwright-report
+test-results
+reports
+package-lock.json

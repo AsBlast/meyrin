@@ -1,0 +1,7 @@
+# En-têtes et cache : public/_headers. Pas de redirection SPA : chaque route est pré-rendue
+# et les URL inconnues reçoivent 404.html avec le statut 404.
+[build]
+  command = "npm run build"
+  publish = "build/client"
+[build.environment]
+  NODE_VERSION = "22"

@@ -1,0 +1,22 @@
+:root {
+  --ink: #102c24;
+  --green-deep: #173e30;
+  --green: #36785c;
+  --green-dark: #153b2d;
+  --lime: #d8f6a0;
+  --bg: #f0f2ed;
+  --bg-alt: #f4f6f3;
+  --surface: #ffffff;
+  --border: #dce3da;
+  --muted: #53665b;
+  --grey-img: #e6ebe7;
+  --red: #e50914;
+  /* Valeurs présentes dans la maquette, hors liste des tokens : conservées à l'identique. */
+  --hero-glow: #34765b;
+  --border-memorial: #dce5df;
+  --mark: #ffffff0d;
+  --slot-number: #ffffff44;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  --radius-card: 20px;
+  --radius-pill: 100px;
+}

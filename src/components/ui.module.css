@@ -1,0 +1,443 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--surface);
+  background: radial-gradient(ellipse at 85% 10%, var(--hero-glow), transparent 55%), var(--ink);
+  padding: 65px 6%;
+  min-height: 350px;
+}
+.hero h1 {
+  font-size: clamp(54px, 10vw, 128px);
+  max-width: 800px;
+  margin: 15px 0;
+  letter-spacing: -0.075em;
+  line-height: 0.9;
+}
+.hero p {
+  line-height: 1.6;
+}
+.eyebrow {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.hero .eyebrow {
+  color: var(--lime);
+}
+.pageHero {
+  composes: hero;
+  min-height: 0;
+  padding: 36px 6% 48px;
+}
+.pageHero h1 {
+  font-size: clamp(36px, 7vw, 80px);
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+.mark {
+  position: absolute;
+  right: 4%;
+  bottom: -12%;
+  z-index: -1;
+  font-size: clamp(180px, 40vw, 520px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.12em;
+  color: var(--mark);
+  user-select: none;
+}
+.mark::before {
+  content: '27';
+}
+.mark::after {
+  content: 'MP / CH';
+  display: block;
+  font-size: 15px;
+  letter-spacing: 4px;
+  text-align: right;
+}
+@media (min-width: 601px) {
+  .hero {
+    padding: 100px 6%;
+    min-height: 410px;
+  }
+  .pageHero {
+    padding: 48px 6% 64px;
+    min-height: 0;
+  }
+}
+.breadcrumbs ol {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+}
+.breadcrumbs li + li::before {
+  content: '/';
+  margin-right: 8px;
+}
+.breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+.breadcrumbs li {
+  display: flex;
+  align-items: center;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 10px 8px 0 0;
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+  background: var(--surface);
+  color: var(--green-deep);
+  cursor: pointer;
+}
+.btn:hover {
+  text-decoration: underline;
+}
+.lime {
+  background: var(--lime);
+  color: var(--ink);
+}
+.dark {
+  background: var(--ink);
+  color: var(--surface);
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 26px;
+  transition: transform 0.2s;
+  container-type: inline-size;
+}
+.card:hover {
+  transform: translateY(-3px);
+}
+.card h2,
+.card h3 {
+  font-size: clamp(22px, 13cqi, 32px);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+.card p {
+  color: var(--muted);
+}
+.more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: bold;
+}
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+  gap: 14px;
+}
+.panel {
+  margin: 0 0 36px;
+  padding: clamp(20px, 4vw, 48px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+.memorial {
+  composes: panel;
+  border-color: var(--border-memorial);
+}
+.empty {
+  composes: panel;
+  border-style: dashed;
+  border-color: var(--green);
+}
+.empty p {
+  color: var(--muted);
+  margin: 0;
+}
+.summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: bold;
+  min-height: 44px;
+  padding-top: 14px;
+}
+.notice {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  margin: 20px auto;
+  border-radius: 8px;
+}
+.transcript {
+  max-width: 65ch;
+  margin: 0 auto;
+}
+.banner {
+  position: fixed;
+  inset: auto 12px 12px;
+  z-index: 40;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px 26px;
+  background: var(--surface);
+  border: 1px solid var(--green);
+  border-radius: var(--radius-card);
+}
+
+/* — Modernisation — */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s,
+    border-color 0.25s;
+}
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--green);
+  box-shadow: 0 18px 40px -20px var(--ink);
+}
+.card .more {
+  margin-top: auto;
+  gap: 6px;
+}
+/* Toute la carte est cliquable ; les liens externes restent au-dessus. */
+.card .more::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+}
+.card .textLink {
+  position: relative;
+  z-index: 1;
+}
+.more::before {
+  content: '→';
+  order: 1;
+  transition: transform 0.2s;
+}
+.card:hover .more::before {
+  transform: translateX(4px);
+}
+.feature {
+  background: radial-gradient(ellipse at 90% 0%, var(--hero-glow), transparent 65%), var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+.card.feature p {
+  color: var(--surface);
+}
+.card.feature .more {
+  color: var(--lime);
+}
+.bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+@media (min-width: 601px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bento > :first-child,
+  .bento > :last-child {
+    grid-column: span 2;
+  }
+}
+@media (min-width: 1024px) {
+  .bento {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.btn {
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -12px var(--ink);
+}
+/* Apparition au défilement : amélioration progressive, transformation seule. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bento > *,
+    .panel,
+    .memorial {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 180px;
+    }
+  }
+}
+@keyframes rise {
+  from {
+    translate: 0 36px;
+  }
+}
+@media (max-width: 600px) {
+  .hero {
+    padding-block: 36px 24px;
+  }
+  .pageHero {
+    padding-block: 36px 48px;
+  }
+}
+
+/* — Effets visuels : transformations et survol uniquement — */
+.badge {
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: var(--lime);
+  color: var(--ink);
+  transition:
+    rotate 0.3s,
+    scale 0.3s;
+}
+.card:hover .badge {
+  rotate: -8deg;
+  scale: 1.1;
+}
+.card {
+  overflow: hidden;
+  background-image: radial-gradient(
+    260px circle at var(--x, -999px) var(--y, -999px),
+    color-mix(in srgb, var(--lime) 35%, transparent),
+    transparent 70%
+  );
+}
+.feature {
+  background-image:
+    radial-gradient(
+      300px circle at var(--x, -999px) var(--y, -999px),
+      color-mix(in srgb, var(--green) 55%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(ellipse at 90% 0%, var(--hero-glow), transparent 65%);
+}
+.art {
+  position: absolute;
+  right: -24px;
+  bottom: -24px;
+  width: 170px;
+  opacity: 0.3;
+  pointer-events: none;
+  transition: rotate 0.6s;
+}
+.card:hover .art {
+  rotate: -45deg;
+}
+.emptyArt {
+  display: block;
+  width: 96px;
+  margin-bottom: 16px;
+}
+.heroArt {
+  position: absolute;
+  right: 8%;
+  bottom: -40px;
+  z-index: -1;
+  width: clamp(110px, 18vw, 220px);
+  opacity: 0.55;
+}
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(110deg, transparent 35%, var(--mark) 50%, transparent 65%),
+    linear-gradient(110deg, transparent 40%, var(--slot-number) 50%, transparent 60%);
+  translate: -110% 0;
+  transition: translate 0.6s;
+  pointer-events: none;
+}
+.btn:hover::after {
+  translate: 110% 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrée en cascade, une fois. Sans opacité : le titre reste peint immédiatement (LCP). */
+  .hero > .eyebrow,
+  .hero > h1,
+  .hero > p,
+  .hero > a {
+    animation: enter 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero > h1 {
+    animation-delay: 0.08s;
+  }
+  .hero > h1 + p {
+    animation-delay: 0.16s;
+  }
+  .hero > a {
+    animation-delay: 0.24s;
+  }
+  .heroArt {
+    animation: roll-in 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @supports (animation-timeline: view()) {
+    .mark {
+      animation: parallax linear both;
+      animation-timeline: scroll();
+      animation-range: 0 600px;
+    }
+    .emptyArt {
+      animation: roll-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+@keyframes enter {
+  from {
+    translate: 0 40px;
+  }
+}
+@keyframes roll-in {
+  from {
+    translate: 180px 0;
+    rotate: 360deg;
+  }
+}
+@keyframes parallax {
+  to {
+    translate: 0 120px;
+  }
+}
+@media (max-width: 767px) {
+  .banner {
+    bottom: 84px;
+  }
+}

@@ -1,0 +1,21 @@
+/** Source unique des URL (pré-rendu, sitemap, tests). Toujours avec slash final. */
+export const ROUTE_PATHS = [
+  '/',
+  '/le-club/',
+  '/concours/',
+  '/resultats/',
+  '/competitions/',
+  '/jeunesse/',
+  '/buvette/',
+  '/partenaires/',
+  '/adhesion/',
+  '/espace-membres/',
+  '/acgp/',
+  '/galerie/',
+  '/hommages/',
+  '/mentions-legales/',
+  '/confidentialite/',
+  '/accessibilite/',
+  '/plan-du-site/',
+  '/404/',
+] as const;

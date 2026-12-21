@@ -1,0 +1,166 @@
+.wrap {
+  max-width: 520px;
+  margin-top: 20px;
+}
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 600 / 250;
+}
+.replay {
+  display: block;
+  min-height: 44px;
+  margin-left: auto;
+  padding: 8px 18px;
+  border: 1px solid var(--green);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--lime);
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+@media (min-width: 1024px) {
+  .wrap {
+    position: absolute;
+    right: 4%;
+    bottom: 24px;
+    width: min(40%, 580px);
+    margin: 0;
+  }
+}
+.throwX {
+  animation: throw-x 3s 0.3s both;
+}
+.throwY {
+  animation: throw-y 3s 0.3s both;
+}
+.hit {
+  animation: hit 3s 0.3s both;
+}
+.spin {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.throwX .spin {
+  animation: spin 3s 0.3s both;
+}
+.hit .spin {
+  animation: spin-hit 3s 0.3s both;
+}
+.trail {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  opacity: 0;
+  animation: trail 3s 0.3s both;
+}
+.impact {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 3;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: impact 3s 0.3s both;
+}
+@keyframes throw-x {
+  0% {
+    transform: translateX(-328px);
+    animation-timing-function: linear;
+  }
+  55% {
+    transform: translateX(-118px);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.6, 1);
+  }
+  75%,
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes throw-y {
+  0% {
+    transform: translateY(-104px);
+    animation-timing-function: cubic-bezier(0.3, 0.7, 0.6, 1);
+  }
+  24% {
+    transform: translateY(-160px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+  55% {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+  61% {
+    transform: translateY(-14px);
+    animation-timing-function: ease-in;
+  }
+  67%,
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes hit {
+  0%,
+  75% {
+    transform: translateX(-122px);
+    animation-timing-function: cubic-bezier(0.1, 0.7, 0.4, 1);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes spin {
+  0% {
+    transform: rotate(-400deg);
+  }
+  75%,
+  100% {
+    transform: rotate(0);
+  }
+}
+@keyframes spin-hit {
+  0%,
+  75% {
+    transform: rotate(-280deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+@keyframes trail {
+  0% {
+    opacity: 0.6;
+    stroke-dashoffset: 1;
+  }
+  55% {
+    opacity: 0.6;
+    stroke-dashoffset: 0;
+  }
+  80%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes impact {
+  0%,
+  74% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  76% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .replay {
+    display: none;
+  }
+}

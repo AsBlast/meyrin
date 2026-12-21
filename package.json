@@ -1,0 +1,58 @@
+{
+  "name": "meyrin-petanque",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "react-router dev",
+    "build": "react-router build && node scripts/postbuild.mjs",
+    "preview": "node scripts/serve.mjs",
+    "typecheck": "react-router typegen && tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "images": "node scripts/images.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^5.9.2",
+    "@react-router/node": "^7.18.8",
+    "@tanstack/react-query": "^5.108.10",
+    "isbot": "^5.2.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.94.0",
+    "react-router": "^7.18.8",
+    "web-vitals": "^5.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@react-router/dev": "^7",
+    "vite": "^7",
+    "typescript": "~5.9",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/node": "^22",
+    "vitest": "^4",
+    "jsdom": "^27",
+    "@testing-library/react": "^16",
+    "@testing-library/dom": "^10",
+    "@testing-library/user-event": "^14",
+    "@testing-library/jest-dom": "^6",
+    "@playwright/test": "^1",
+    "@axe-core/playwright": "^4",
+    "eslint": "^9",
+    "@eslint/js": "^9",
+    "typescript-eslint": "^8",
+    "eslint-plugin-react-hooks": "^7",
+    "eslint-plugin-jsx-a11y": "^6",
+    "globals": "^16",
+    "prettier": "^3",
+    "sharp": "^0.35.6"
+  }
+}

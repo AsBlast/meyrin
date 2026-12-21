@@ -1,0 +1,52 @@
+.form {
+  display: grid;
+  gap: 16px;
+  max-width: 640px;
+}
+.field {
+  display: grid;
+  gap: 6px;
+}
+.field label {
+  font-weight: bold;
+}
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--muted);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.field [aria-invalid='true'] {
+  border: 2px solid var(--red);
+}
+.consent {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.consent input {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  accent-color: var(--green);
+}
+.consent label {
+  min-height: 44px;
+}
+.error {
+  color: var(--ink);
+  border-left: 4px solid var(--red);
+  padding-left: 8px;
+  margin: 0;
+  font-size: 14px;
+}
+.trap {
+  position: absolute;
+  left: -9999px;
+}
+.status {
+  font-weight: bold;
+}

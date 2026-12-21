@@ -1,0 +1,108 @@
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin: 20px 0 35px;
+}
+@media (min-width: 601px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.figure {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+.figure figcaption {
+  padding: 20px;
+  font-weight: bold;
+}
+.trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--grey-img);
+  cursor: pointer;
+}
+.trigger:focus-visible {
+  outline-offset: -5px;
+  outline-color: var(--lime);
+}
+.trigger img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+.slot {
+  aspect-ratio: 16 / 9;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, var(--green-dark), var(--green));
+  color: var(--slot-number);
+  font-size: 64px;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+.slot span + span {
+  color: var(--surface);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.dialog {
+  width: min(960px, calc(100% - 24px));
+  padding: 16px;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--ink);
+}
+.dialog::backdrop {
+  background: var(--ink);
+  opacity: 0.92;
+}
+.dialog img {
+  display: block;
+  margin: 0 auto;
+  max-height: 70vh;
+  width: auto;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.slot,
+.trigger img {
+  transition: transform 0.35s;
+}
+.trigger:hover .slot,
+.trigger:hover img {
+  transform: scale(1.04);
+}
+
+.slot {
+  position: relative;
+  overflow: hidden;
+}
+.slotArt {
+  position: absolute;
+  right: -6%;
+  bottom: -22%;
+  width: 46%;
+  opacity: 0.22;
+  transition: rotate 0.6s;
+}
+.trigger:hover .slotArt {
+  rotate: -40deg;
+}

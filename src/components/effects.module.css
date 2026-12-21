@@ -1,0 +1,73 @@
+.band {
+  overflow: hidden;
+  padding: 10px 0;
+  background: linear-gradient(var(--ink) 50%, transparent 50%);
+  position: relative;
+  z-index: 2;
+}
+.marquee {
+  overflow: hidden;
+  background: var(--lime);
+  color: var(--ink);
+  rotate: -1.2deg;
+  scale: 1.03;
+  padding: 14px 0;
+}
+.track {
+  width: max-content;
+  white-space: nowrap;
+  font-size: clamp(24px, 4vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+/* Texte généré en CSS : rien n'est ajouté au contenu indexé. */
+.track::before {
+  content: 'Sport ● Convivialité ● Partage ● Meyrin Pétanque ● Saison 2027 ● Sport ● Convivialité ● Partage ● Meyrin Pétanque ● ';
+}
+.actions {
+  position: fixed;
+  inset: auto 10px 10px;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 6px;
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  box-shadow: 0 12px 30px -10px var(--ink);
+}
+.actions a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  border-radius: var(--radius-pill);
+  color: var(--surface);
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+}
+.actions a:last-child {
+  background: var(--lime);
+  color: var(--ink);
+}
+@media (min-width: 768px) {
+  .actions {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .track {
+      animation: slide linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes slide {
+  to {
+    translate: -35% 0;
+  }
+}
